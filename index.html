@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dose History Log - PawMeds</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#3a2300",
+                        "on-surface-variant": "#5e5f5c",
+                        "surface-bright": "#fbf9f6",
+                        "secondary-fixed": "#b5f47c",
+                        "tertiary": "#855500",
+                        "tertiary-dim": "#754a00",
+                        "secondary-dim": "#315e00",
+                        "tertiary-fixed": "#feb246",
+                        "on-tertiary": "#fff7f3",
+                        "surface-dim": "#dadad6",
+                        "secondary-fixed-dim": "#a8e670",
+                        "secondary-container": "#b5f47c",
+                        "on-primary-fixed": "#00284e",
+                        "on-primary-container": "#003d71",
+                        "inverse-primary": "#68abff",
+                        "secondary": "#396b00",
+                        "on-primary": "#f8f8ff",
+                        "surface": "#fbf9f6",
+                        "tertiary-container": "#feb246",
+                        "on-tertiary-fixed-variant": "#623d00",
+                        "primary-fixed-dim": "#7fb6ff",
+                        "inverse-on-surface": "#9e9d9a",
+                        "on-secondary-fixed-variant": "#376700",
+                        "on-primary-fixed-variant": "#004681",
+                        "surface-variant": "#e3e3de",
+                        "on-surface": "#313330",
+                        "surface-container": "#efeeea",
+                        "surface-tint": "#0060ad",
+                        "on-secondary": "#eeffd7",
+                        "on-background": "#313330",
+                        "inverse-surface": "#0e0e0d",
+                        "surface-container-highest": "#e3e3de",
+                        "background": "#fbf9f6",
+                        "error-dim": "#70030f",
+                        "primary": "#0060ad",
+                        "on-secondary-fixed": "#244800",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#b2b2ae",
+                        "error": "#ac3434",
+                        "primary-container": "#9ac3ff",
+                        "on-tertiary-container": "#563500",
+                        "primary-fixed": "#9ac3ff",
+                        "on-error": "#fff7f6",
+                        "surface-container-high": "#e9e8e4",
+                        "tertiary-fixed-dim": "#eea439",
+                        "primary-dim": "#005498",
+                        "outline": "#7a7b77",
+                        "error-container": "#f56965",
+                        "on-secondary-container": "#305c00",
+                        "surface-container-low": "#f5f3f0",
+                        "on-error-container": "#65000b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fbf9f6]/85 dark:bg-[#1a1a1a]/85 backdrop-blur-xl">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest ring-2 ring-primary-container">
+<img class="w-full h-full object-cover" data-alt="Close up portrait of a golden retriever puppy with a soft blurry background in a bright sunlit room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH4O4fimLA-6eYkaXSnB4xAwPeOwiklYP59R5y0WsedDsrk2z3SpWppzkmvD1oWBjOpl67yJRm_NN4ntLgH1aD0CFUm0fr8Kd0a06vmWy0wYfTUozbY_oyG7wKRyLqnE16T_jcdfYOpyXdB2HmR1yU8IQ8M5GYAOjWRldp8GrZ7BDUTizOUXzJfykptX_R769VZk5vBNcr8VYeNxboMToqmFZQNBIFtEAi-Ur4mA3WurV10bZ2oV0xvllNTM1vxizFjjD81rHFIKgd"/>
+</div>
+<span class="font-plus-jakarta text-lg font-bold tracking-tight text-[#0060ad] dark:text-[#9ac3ff]">PawMeds</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#313330] dark:text-[#fbf9f6] active:scale-95 transition-transform" data-icon="notifications">notifications</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-28 px-6 max-w-screen-xl mx-auto">
+<!-- Hero Section -->
+<section class="mb-10">
+<div class="flex items-end gap-2 mb-1">
+<span class="text-label-md uppercase tracking-widest font-bold text-primary opacity-70">Activity Journal</span>
+</div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Oliver's Log</h1>
+<p class="text-on-surface-variant max-w-md">Detailed history of medications and health markers for your Golden Retriever.</p>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+<div class="bg-surface-container-low p-5 rounded-xl flex flex-col justify-between h-32">
+<span class="text-xs font-bold uppercase tracking-widest text-primary/60">Compliance</span>
+<div>
+<span class="text-3xl font-extrabold text-on-surface">94%</span>
+<p class="text-xs text-secondary font-bold">Excellent</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl flex flex-col justify-between h-32">
+<span class="text-xs font-bold uppercase tracking-widest text-primary/60">Total Doses</span>
+<div>
+<span class="text-3xl font-extrabold text-on-surface">128</span>
+<p class="text-xs text-on-surface-variant">Last 30 days</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-xl flex flex-col justify-between h-32">
+<span class="text-xs font-bold uppercase tracking-widest text-primary/60">Missed</span>
+<div>
+<span class="text-3xl font-extrabold text-error">2</span>
+<p class="text-xs text-error-dim">Needs attention</p>
+</div>
+</div>
+<div class="bg-primary-container p-5 rounded-xl flex flex-col justify-between h-32">
+<span class="text-xs font-bold uppercase tracking-widest text-on-primary-container/60">Next Dose</span>
+<div>
+<span class="text-xl font-bold text-on-primary-container leading-tight">Today, 8:00 PM</span>
+<p class="text-xs text-on-primary-container">Heartgard Plus</p>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="relative">
+<!-- Asymmetric Editorial Header -->
+<div class="flex justify-between items-baseline mb-8">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Timeline</h2>
+<button class="text-sm font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    Filter
+                </button>
+</div>
+<!-- Timeline Entries -->
+<div class="space-y-12 relative before:absolute before:left-[15px] before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-highest">
+<!-- Day Group 1 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-background border-4 border-primary z-10 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="mb-4">
+<span class="text-xs font-black uppercase tracking-tighter text-on-surface-variant">Today — October 24</span>
+</div>
+<div class="space-y-6">
+<!-- Entry: Given -->
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden group hover:bg-surface-container-low transition-colors duration-300 shadow-[0_12px_32px_rgba(49,51,48,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Given</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-1">
+<h3 class="text-lg font-bold text-on-surface">Apoquel 16mg</h3>
+<p class="text-sm text-on-surface-variant font-medium">8:15 AM · Morning Allergy Control</p>
+<div class="mt-3 p-3 bg-background/50 rounded-lg border-l-2 border-primary/20 italic text-sm text-on-surface-variant">
+                                        "Oliver ate it easily with a bit of peanut butter. No scratching observed after."
+                                    </div>
+</div>
+</div>
+</div>
+<!-- Entry: Upcoming (Visual variety) -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-dashed border-outline-variant opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-2xl" data-icon="schedule">schedule</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Heartgard Plus</h3>
+<p class="text-sm text-on-surface-variant font-medium">8:00 PM · Monthly Heartworm</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group 2 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-background border-4 border-surface-container-highest z-10 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+<div class="mb-4">
+<span class="text-xs font-black uppercase tracking-tighter text-on-surface-variant">Yesterday — October 23</span>
+</div>
+<div class="space-y-6">
+<!-- Entry: Given -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_12px_32px_rgba(49,51,48,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Given</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Apoquel 16mg</h3>
+<p class="text-sm text-on-surface-variant font-medium">8:05 AM · Morning Allergy Control</p>
+</div>
+</div>
+</div>
+<!-- Entry: Missed -->
+<div class="bg-surface-container-lowest p-6 rounded-xl relative overflow-hidden border border-error/10 shadow-[0_12px_32px_rgba(49,51,48,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Missed</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl" data-icon="close">close</span>
+</div>
+<div class="flex-1">
+<h3 class="text-lg font-bold text-on-surface">Fish Oil Supplement</h3>
+<p class="text-sm text-on-surface-variant font-medium">7:30 PM · Coat Health</p>
+<div class="mt-3 p-3 bg-error-container/5 rounded-lg border-l-2 border-error/20 italic text-sm text-error">
+                                        "Ran out of stock. New bottle arriving tomorrow."
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group 3 -->
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-background border-4 border-surface-container-highest z-10 flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-surface-container-highest"></div>
+</div>
+<div class="mb-4">
+<span class="text-xs font-black uppercase tracking-tighter text-on-surface-variant">October 22</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_12px_32px_rgba(49,51,48,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Given</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="check_circle">check_circle</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Apoquel 16mg</h3>
+<p class="text-sm text-on-surface-variant font-medium">8:12 AM · Morning Allergy Control</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Accent Image Section -->
+<section class="mt-20 rounded-2xl overflow-hidden relative h-64 shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="A happy golden retriever sitting in a field of tall green grass during sunset with warm lens flare" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbvPFnq4TqGyjH_ho_hcwUCF21pEffyirqA9V8Aa1-XFLMPIHo1KFb2LVvHNC9UwpyXvPNrZ44DoghMoUyqt5fRsPspsO_nLvN4hbfLO0a5xVRHpywH1YMzeh5donl6hX5z5gLciT3YPzk47H1GNnvJile63KOKT71FM8ZgWLbILUEmGV7DXlzfpE2iNVFdmjVOVYuoQtr1fDecxhAwg5dqGlVCbc8lNZWo_kpUDcCf01TDngriz3o9sSILl96M2eebH8DRw0AIrMC"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex flex-col justify-end p-8">
+<p class="text-white font-headline text-2xl font-bold leading-tight max-w-xs">Helping Oliver live his healthiest life, every day.</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#fbf9f6]/85 dark:bg-[#1a1a1a]/85 backdrop-blur-xl shadow-[0_-4px_20px_rgba(49,51,48,0.04)]">
+<div class="flex justify-around items-center h-20 px-4 w-full">
+<a class="flex flex-col items-center justify-center text-[#313330]/60 dark:text-[#fbf9f6]/60 px-5 py-1 hover:bg-[#f2f2f2] dark:hover:bg-[#2a2a2a] rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#9ac3ff] dark:bg-[#0060ad]/30 text-[#0060ad] dark:text-[#9ac3ff] rounded-full px-5 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="pets" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-wider mt-1">Pets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#313330]/60 dark:text-[#fbf9f6]/60 px-5 py-1 hover:bg-[#f2f2f2] dark:hover:bg-[#2a2a2a] rounded-full active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope text-[10px] font-bold uppercase tracking-wider mt-1">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>
